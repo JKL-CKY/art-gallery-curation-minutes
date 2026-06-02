@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美术馆策展会议纪要系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🎨 美术馆策展会议纪要系统</h1>
+            <p class="subtitle">智能语音识别 · AI策展建议 · 虚拟展厅预览</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="upload-section card">
+            <h2>📤 上传会议音频</h2>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">🎵</div>
+                <p>拖拽音频文件到此处，或</p>
+                <input type="file" id="audioFile" accept="audio/*" style="display:none;">
+                <button class="btn btn-primary" onclick="document.getElementById('audioFile').click()">
+                    选择文件
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label>会议标题</label>
+                <input type="text" id="meetingTitle" placeholder="请输入会议标题" value="印象派与后印象派特展策展会议">
+            </div>
+
+            <div class="form-group">
+                <label>参会人员 (策展人、艺术家、灯光师)</label>
+                <div id="participantsList">
+                    <div class="participant-row">
+                        <input type="text" class="p-name" placeholder="姓名" value="张策展">
+                        <select class="p-role">
+                            <option value="策展人">策展人</option>
+                            <option value="艺术家">艺术家</option>
+                            <option value="灯光师">灯光师</option>
+                        </select>
+                        <button class="btn btn-small btn-danger" onclick="removeParticipant(this)">删除</button>
+                    </div>
+                    <div class="participant-row">
+                        <input type="text" class="p-name" placeholder="姓名" value="李艺术家">
+                        <select class="p-role">
+                            <option value="策展人">策展人</option>
+                            <option value="艺术家" selected>艺术家</option>
+                            <option value="灯光师">灯光师</option>
+                        </select>
+                        <button class="btn btn-small btn-danger" onclick="removeParticipant(this)">删除</button>
+                    </div>
+                    <div class="participant-row">
+                        <input type="text" class="p-name" placeholder="姓名" value="王灯光师">
+                        <select class="p-role">
+                            <option value="策展人">策展人</option>
+                            <option value="艺术家">艺术家</option>
+                            <option value="灯光师" selected>灯光师</option>
+                        </select>
+                        <button class="btn btn-small btn-danger" onclick="removeParticipant(this)">删除</button>
+                    </div>
+                </div>
+                <button class="btn btn-secondary btn-small" onclick="addParticipant()">+ 添加参会人员</button>
+            </div>
+
+            <button class="btn btn-primary btn-large" onclick="processAudio()" id="processBtn">
+                🔍 开始处理
+            </button>
+        </section>
+
+        <section class="meetings-section card" id="meetingsSection" style="display:none;">
+            <h2>📋 会议列表</h2>
+            <div id="meetingsList" class="meetings-grid"></div>
+        </section>
+
+        <section class="result-section card" id="resultSection" style="display:none;">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('transcript')">📝 文字记录</button>
+                <button class="tab-btn" onclick="switchTab('summary')">📊 策展摘要</button>
+                <button class="tab-btn" onclick="switchTab('layout')">🖼️ 展厅布局</button>
+                <button class="tab-btn" onclick="switchTab('lighting')">💡 灯光配置</button>
+                <button class="tab-btn" onclick="switchTab('preview')">🎯 3D预览</button>
+                <button class="tab-btn" onclick="switchTab('markdown')">📄 会议纪要</button>
+            </div>
+
+            <div class="tab-content" id="transcriptTab">
+                <h3>会议文字记录</h3>
+                <div id="transcriptContent"></div>
+            </div>
+
+            <div class="tab-content" id="summaryTab" style="display:none;">
+                <h3>AI策展摘要</h3>
+                <div id="summaryContent"></div>
+            </div>
+
+            <div class="tab-content" id="layoutTab" style="display:none;">
+                <h3>展品排布方案</h3>
+                <div id="layoutContent"></div>
+            </div>
+
+            <div class="tab-content" id="lightingTab" style="display:none;">
+                <h3>灯光配置</h3>
+                <div id="lightingContent"></div>
+            </div>
+
+            <div class="tab-content" id="previewTab" style="display:none;">
+                <h3>虚拟展厅3D预览</h3>
+                <div id="previewContainer"></div>
+                <button class="btn btn-primary" onclick="open3DPreview()">
+                    🔗 在新窗口打开3D预览
+                </button>
+            </div>
+
+            <div class="tab-content" id="markdownTab" style="display:none;">
+                <h3>会议纪要</h3>
+                <div class="markdown-actions">
+                    <button class="btn btn-secondary" onclick="downloadMarkdown()">📥 下载Markdown</button>
+                    <button class="btn btn-primary" onclick="sendEmail()">📧 发送邮件</button>
+                </div>
+                <textarea id="markdownContent" readonly></textarea>
+            </div>
+        </section>
+    </main>
+
+    <div id="loadingModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p id="loadingText">正在处理音频...</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
